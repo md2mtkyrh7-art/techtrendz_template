@@ -8,13 +8,16 @@ function getArticleById(PDO $pdo, int $id):array|bool
     return $query->fetch(PDO::FETCH_ASSOC);
 }
 
-function getArticles(PDO $pdo, ?int $limit = null, ?int $page = null):array|bool
+function getArticles(PDO $pdo, ?int $limit = null, ?int $page = null): array
 {
-    $query = $pdo->prepare("SELECT * FROM article");
+    $query = $pdo->prepare( "SELECT * FROM article ORDER BY id DESC LIMIT :limit");
+
+    $query->bindValue(':limit', $limit ?? 3, PDO::PARAM_INT);
 
     $query->execute();
-    $result = $query->fetchAll(PDO::FETCH_ASSOC);
-    return $result;
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+
 
 
 
@@ -103,7 +106,7 @@ function deleteArticle(PDO $pdo, int $id):bool
 {
 
     $query = $pdo->prepare("DELETE FROM article WHERE id = :id");
-    
+
     $query->bindValue(':id', $id, PDO::PARAM_INT);
 
 

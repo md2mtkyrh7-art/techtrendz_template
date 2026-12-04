@@ -6,6 +6,11 @@ require_once __DIR__ . "/lib/article.php";
 
 require_once __DIR__ . "/templates/header.php";
 
+
+
+$articles = getArticles($pdo, _HOMEPAGE_ITEM_LIMIT_);
+
+
 // @todo Il faut appeler la fonction getArticles, cette fonction est a créer
 // $articles = getArticles($pdo, _HOMEPAGE_ITEM_LIMIT_);
 
