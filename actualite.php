@@ -5,6 +5,9 @@ require_once __DIR__ . "/lib/article.php";
 require_once __DIR__ . "/templates/header.php";
 
 
+$id =$_GET["id"];
+
+$article = getArticleById($pdo, $id);
 //@todo On doit récupérer l'id en paramètre d'url et appeler la fonction getArticleById récupérer l'article
 
 ?>

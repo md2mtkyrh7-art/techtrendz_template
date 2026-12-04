@@ -9,6 +9,14 @@ require_once 'templates/header.php';
 $errors = [];
 $messages = [];
 if (isset($_POST['addUser'])) {
+    
+    $messages[]="Merci pour votre inscription.";
+}else{
+    $errors[]= "une erreur s'est produite lors de votre inscription.";
+
+
+
+
     /*
         @todo On appelle addUser pour ajouter l'utilisateur
         si true a été retourné, on affiche un message "Merci pour votre inscription"
@@ -20,8 +28,15 @@ if (isset($_POST['addUser'])) {
     <h1>Inscription</h1>
 
 
-    <?php // @todo afficher les erreurs ?>
-
+<?php     
+foreach ($errors as $error) {
+echo '<p class="text-danger">' .$error .'</p>';
+}
+?>
+    
+    
+    
+    // @todo afficher les erreurs 
     <form method="POST">
         <div class="mb-3">
             <label for="first_name" class="form-label">Prénom</label>

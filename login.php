@@ -10,6 +10,8 @@ require_once 'templates/header.php';
 $errors = [];
 $messages = [];
 
+function verifyUserLoginPassword($pdo, $email, $password) {
+
 // Si le formulaire a été souis
 if (isset($_POST['loginUser'])) {
 
@@ -33,6 +35,7 @@ if ($user) {
 }
 
 }
+}
 /* @todo si on récupère un utilisateur, alors on stocke l'utilisateur dans la session
         et on redirige l'utilisateur soit vers l'admin (si role admin) soit vers l'accueil
         sinon on affiche une erreur "Email ou mot de passe incorrect"
@@ -42,7 +45,7 @@ if ($user) {
 <div class="container">
     <?php if (isset($isAllowed) && !$isAllowed): ?>
         <div class="alert alert-danger">
-            Email ou mot de passe incorrect
+            Utilisateur ou mot de passe incorrect
         </div>
     <?php endif ?>
     <h1>Login</h1>
@@ -69,7 +72,6 @@ if ($user) {
             <input type="submit" name="loginUser" class="btn btn-primary" value="Enregistrer">
 
     </form>
-
-    <?php
-    require_once 'templates/footer.php';
-    ?>
+<?php
+require_once "templates/footer.php";
+?>
