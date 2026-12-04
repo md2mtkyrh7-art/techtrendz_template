@@ -33,10 +33,15 @@ $articles = getArticles($pdo, _HOMEPAGE_ITEM_LIMIT_);
 </div>
 
 <div class="row text-center">
+
+<?php foreach ($article as $articles): ?>
+
+
             
 <div class="col-md-4 my-2 d-flex">
     <div class="card">
         <img src="/uploads/articles/3-devops.png" class="card-img-top" alt="Les meilleurs outils DevOps">
+        
         <div class="card-body">
             <h5 class="card-title">Les meilleurs outils DevOps</h5>
             <a href="actualite.php?id=52" class="btn btn-primary">Lire la suite</a>
